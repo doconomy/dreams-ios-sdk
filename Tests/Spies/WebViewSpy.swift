@@ -23,11 +23,19 @@ final class WebViewSpy: WebViewProtocol {
     var names: [String] = []
     var requests: [URLRequest] = []
     var javaScriptStrings: [String] = []
-    
+
+    var canGoBack: Bool = false
+    var goBackCallCount: Int = 0
+
     init(configuration: WKWebViewConfiguration) {
         self.configuration = configuration
     }
-    
+
+    func goBack() -> WKNavigation? {
+        goBackCallCount += 1
+        return nil
+    }
+
     func add(_ scriptMessageHandler: WKScriptMessageHandler, name: String) {
         scriptMessageHandlers.append(scriptMessageHandler)
         names.append(name)

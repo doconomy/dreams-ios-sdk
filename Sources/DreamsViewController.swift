@@ -111,10 +111,17 @@ public class DreamsViewController: UIViewController {
         return webView
     }()
 
-    private let interaction: DreamsNetworkInteracting
-    
+    private var interaction: DreamsNetworkInteracting!
+    private let session: DreamsSession?
+
     public init(interaction: DreamsNetworkInteracting) {
         self.interaction = interaction
+        self.session = nil
+        super.init(nibName: nil, bundle: nil)
+    }
+
+    public init(session: DreamsSession) {
+        self.session = session
         super.init(nibName: nil, bundle: nil)
     }
 
@@ -123,6 +130,7 @@ public class DreamsViewController: UIViewController {
             fatalError("Call Dreams.configure() in your AppDelegate")
         }
         self.interaction = DreamsNetworkInteractionBuilder.build(configuration: configuration)
+        self.session = nil
         super.init(nibName: nibNameOrNil, bundle: nibBundleOrNil)
     }
 
@@ -131,15 +139,21 @@ public class DreamsViewController: UIViewController {
             fatalError("Call Dreams.configure() in your AppDelegate")
         }
         self.interaction = DreamsNetworkInteractionBuilder.build(configuration: configuration)
+        self.session = nil
         super.init(coder: coder)
     }
 
     public override func loadView() {
+        if let session = session {
+            view = (session.webView as? UIView) ?? UIView()
+            return
+        }
         view = webView
         interaction.use(webView: webView)
     }
-    
+
     public override func viewDidLoad() {
+        guard session == nil else { return }
         interaction.didLoad()
         interaction.use(navigation: self)
     }

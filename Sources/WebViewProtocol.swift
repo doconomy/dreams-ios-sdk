@@ -14,6 +14,8 @@ import WebKit
 public protocol WebViewProtocol: AnyObject {
     var configuration: WKWebViewConfiguration { get }
     var navigationDelegate: WKNavigationDelegate? { get set }
+    var canGoBack: Bool { get }
+    func goBack() -> WKNavigation?
     func add(_ scriptMessageHandler: WKScriptMessageHandler, name: String)
     func load(_ request: URLRequest) -> WKNavigation?
 #if compiler(>=6)
