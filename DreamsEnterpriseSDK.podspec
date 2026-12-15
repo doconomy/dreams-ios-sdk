@@ -1,6 +1,6 @@
 Pod::Spec.new do |s|
   s.name           = "DreamsEnterpriseSDK"
-  s.version        = "2.1.0"
+  s.version        = "2.1.0-rc.1"
   s.summary        = "Dreams Enterprise iOS SDK"
 
   s.homepage       = "http://dreamstech.com"
