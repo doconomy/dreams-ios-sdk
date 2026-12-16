@@ -143,7 +143,30 @@ public class DreamsViewController: UIViewController {
         interaction.didLoad()
         interaction.use(navigation: self)
     }
-    
+
+    /**
+     Whether the Dreams interface can navigate back to a previous screen.
+
+     Use this to decide whether to show/enable your own Back button, or to
+     dismiss Dreams when there is no previous screen to return to.
+     */
+    public var canGoBack: Bool {
+        webView.canGoBack
+    }
+
+    /**
+     Navigates the Dreams interface back one screen if possible.
+
+     - Returns: `true` if it navigated back, `false` when there is no previous
+       screen (dismiss Dreams on your side instead).
+     */
+    @discardableResult
+    public func goBack() -> Bool {
+        guard webView.canGoBack else { return false }
+        webView.goBack()
+        return true
+    }
+
 }
 
 // MARK: DreamsLaunching
