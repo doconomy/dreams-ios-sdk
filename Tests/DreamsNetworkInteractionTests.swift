@@ -377,6 +377,20 @@ final class DreamsNetworkInteractionTests: XCTestCase {
         XCTAssertEqual((service.jsonObjects.first as? [String: String])?["location"], "drop_coffee")
     }
     
+    func test_goBack_passedToService() {
+        subject.goBack()
+
+        XCTAssertEqual(service.events, [.backRequested])
+        XCTAssertEqual(service.jsonObjects.count, 1)
+    }
+
+    func test_signOut_passedToService() {
+        subject.signOut()
+
+        XCTAssertEqual(service.events, [.signOutRequested])
+        XCTAssertEqual(service.jsonObjects.count, 1)
+    }
+
     func test_update_headers() {
         subject.update(headers: ["Custom-Header": "header-value"])
         XCTAssertEqual(service.headerObjects.count, 1)

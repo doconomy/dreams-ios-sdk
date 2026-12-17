@@ -85,6 +85,14 @@ public final class DreamsNetworkInteraction: DreamsNetworkInteracting {
         send(event: .navigateTo, with: jsonObject)
     }
 
+    public func goBack() {
+        send(event: .backRequested, with: [:])
+    }
+
+    public func signOut() {
+        send(event: .signOutRequested, with: [:])
+    }
+
     // MARK: Private
 
     private func handle(event: ResponseEvent, with jsonObject: JSONObject?) {

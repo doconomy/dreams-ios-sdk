@@ -30,4 +30,12 @@ public protocol DreamsNetworkInteracting {
     func update(locale: Locale)
     func update(headers: [String: String]?)
     func navigateTo(location: String)
+    func goBack()
+    func signOut()
+}
+
+// Default no-op implementations so existing conformers keep compiling.
+public extension DreamsNetworkInteracting {
+    func goBack() {}
+    func signOut() {}
 }

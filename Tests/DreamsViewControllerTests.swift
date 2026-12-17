@@ -139,4 +139,18 @@ class DreamsViewControllerTests: XCTestCase {
         subject.update(headers: ["Custom-Header": "header-value"])
         XCTAssertEqual(interaction.updateHeaders.count, 1)
     }
+
+    func testGoBack() {
+        subject = DreamsViewController(interaction: interaction)
+
+        XCTAssertTrue(subject.goBack())
+        XCTAssertEqual(interaction.goBackCount, 1)
+    }
+
+    func testSignOut() {
+        subject = DreamsViewController(interaction: interaction)
+
+        subject.signOut()
+        XCTAssertEqual(interaction.signOutCount, 1)
+    }
 }
