@@ -36,9 +36,13 @@ final class DreamsDelegateSpy: DreamsDelegate {
 
     func handleDreamsTransferConsentRequested(requestId: String, consentId: String, completion: @escaping (Result<TransferConsentSuccess, TransferConsentError>) -> Void) {
         if (consentId == "invalid fail me") {
+            completion(.failure(TransferConsentError(requestId: requestId, reason: "test reason")))
+        } else if (consentId == "fail me with deprecated init") {
             completion(.failure(TransferConsentError(requestId: requestId, consentId: consentId)))
-        } else {
+        } else if (consentId == "succeed with deprecated init") {
             completion(.success(TransferConsentSuccess(requestId: requestId, consentId: consentId, consentRef: "test consent ref")))
+        } else {
+            completion(.success(TransferConsentSuccess(requestId: requestId)))
         }
     }
 

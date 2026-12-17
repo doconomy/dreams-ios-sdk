@@ -269,7 +269,7 @@ final class DreamsNetworkInteractionTests: XCTestCase {
         subject.webServiceDidReceiveMessage(service: service, event: event, jsonObject: jsonObject)
 
 
-        let jsonObjectReturned =  ["requestId": "test request id", "consentId": "test consent id", "consentRef": "test consent ref"]
+        let jsonObjectReturned =  ["requestId": "test request id"]
         XCTAssertEqual(service.events.count, 1)
         XCTAssertEqual(service.events.first, .transferConsentSucceeded)
         XCTAssertEqual(NSDictionary(dictionary: service.jsonObjects.first!), NSDictionary(dictionary: jsonObjectReturned))
@@ -282,7 +282,33 @@ final class DreamsNetworkInteractionTests: XCTestCase {
         subject.webServiceDidReceiveMessage(service: service, event: event, jsonObject: jsonObject)
 
 
-        let jsonObjectReturned =  ["requestId": "test request id", "consentId": "invalid fail me"]
+        let jsonObjectReturned =  ["requestId": "test request id", "reason": "test reason"]
+        XCTAssertEqual(service.events.count, 1)
+        XCTAssertEqual(service.events.first, .transferConsentCancelled)
+        XCTAssertEqual(NSDictionary(dictionary: service.jsonObjects.first!), NSDictionary(dictionary: jsonObjectReturned))
+    }
+
+    func test_webServiceDidReceiveMessage_onTransferConsentRequested_delegatePerformedACallSucceededWithDeprecatedInit() {
+        let event = ResponseEvent.onTransferConsentRequested
+        let jsonObject =  ["requestId": "test request id", "consentId": "succeed with deprecated init"]
+
+        subject.webServiceDidReceiveMessage(service: service, event: event, jsonObject: jsonObject)
+
+
+        let jsonObjectReturned =  ["requestId": "test request id"]
+        XCTAssertEqual(service.events.count, 1)
+        XCTAssertEqual(service.events.first, .transferConsentSucceeded)
+        XCTAssertEqual(NSDictionary(dictionary: service.jsonObjects.first!), NSDictionary(dictionary: jsonObjectReturned))
+    }
+
+    func test_webServiceDidReceiveMessage_onTransferConsentRequested_delegatePerformedACallCancelledWithDeprecatedInit() {
+        let event = ResponseEvent.onTransferConsentRequested
+        let jsonObject =  ["requestId": "test request id", "consentId": "fail me with deprecated init"]
+
+        subject.webServiceDidReceiveMessage(service: service, event: event, jsonObject: jsonObject)
+
+
+        let jsonObjectReturned =  ["requestId": "test request id", "reason": "unknown"]
         XCTAssertEqual(service.events.count, 1)
         XCTAssertEqual(service.events.first, .transferConsentCancelled)
         XCTAssertEqual(NSDictionary(dictionary: service.jsonObjects.first!), NSDictionary(dictionary: jsonObjectReturned))
