@@ -125,10 +125,10 @@ public final class DreamsNetworkInteraction: DreamsNetworkInteracting {
             delegate?.handleDreamsTransferConsentRequested(requestId: requestIdInput, consentId: consentIdInput) { result in
                 switch result {
                     case .success(let data):
-                    self.transferConsentRequestSucceeded(requestId: data.requestId, consentId: data.consentId, consentRef: data.consentRef)
+                    self.transferConsentRequestSucceeded(requestId: data.requestId)
 
                     case .failure(let err):
-                    self.transferConsentRequestCancelled(requestId: err.requestId, consentId: err.consentId)
+                    self.transferConsentRequestCancelled(requestId: err.requestId, reason: err.reason)
                 }
             }
         case .onAccountRequested:
@@ -157,14 +157,14 @@ public final class DreamsNetworkInteraction: DreamsNetworkInteracting {
         send(event: .accountProvisionInitiated, with: jsonObject)
     }
 
-    private func transferConsentRequestSucceeded(requestId: String, consentId: String, consentRef: String) {
-        let jsonObject: JSONObject = ["requestId": requestId, "consentId": consentId, "consentRef": consentRef]
+    private func transferConsentRequestSucceeded(requestId: String) {
+        let jsonObject: JSONObject = ["requestId": requestId]
 
         send(event: .transferConsentSucceeded, with: jsonObject)
     }
 
-    private func transferConsentRequestCancelled(requestId: String, consentId: String) {
-        let jsonObject: JSONObject = ["requestId": requestId, "consentId": consentId]
+    private func transferConsentRequestCancelled(requestId: String, reason: String) {
+        let jsonObject: JSONObject = ["requestId": requestId, "reason": reason]
 
         send(event: .transferConsentCancelled, with: jsonObject)
     }

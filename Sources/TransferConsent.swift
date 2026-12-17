@@ -12,26 +12,31 @@
 import Foundation
 
 public struct TransferConsentError: Error {
-    public init(requestId: String, consentId: String) {
+    public init(requestId: String, reason: String) {
         self.requestId = requestId
-        self.consentId = consentId
+        self.reason = reason
     }
-    
+
+    /// Kept for source compatibility. `consentId` is no longer sent in the error response, and `reason` is sent as "unknown".
+    @available(*, deprecated, message: "consentId is no longer used. Use init(requestId:reason:) instead.")
+    public init(requestId: String, consentId: String) {
+        self.init(requestId: requestId, reason: "unknown")
+    }
+
     let requestId: String
-    let consentId: String
-    
-    
+    let reason: String
 }
 
 public struct TransferConsentSuccess {
-    public init(requestId: String, consentId: String, consentRef: String) {
+    public init(requestId: String) {
         self.requestId = requestId
-        self.consentId = consentId
-        self.consentRef = consentRef
     }
-    
+
+    /// Kept for source compatibility. `consentId` and `consentRef` are no longer sent in the success response.
+    @available(*, deprecated, message: "consentId and consentRef are no longer used. Use init(requestId:) instead.")
+    public init(requestId: String, consentId: String, consentRef: String) {
+        self.init(requestId: requestId)
+    }
+
     let requestId: String
-    let consentId: String
-    let consentRef: String
-    
 }
