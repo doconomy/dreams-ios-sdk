@@ -155,16 +155,27 @@ public class DreamsViewController: UIViewController {
     }
 
     /**
-     Navigates the Dreams interface back one screen if possible.
+     Asks the Dreams interface to navigate back one screen.
 
-     - Returns: `true` if it navigated back, `false` when there is no previous
-       screen (dismiss Dreams on your side instead).
+     When there is no previous screen, Dreams issues an exit request
+     (`DreamsDelegate.handleExitRequest()`) instead.
+
+     - Returns: Always `true`. Kept for backwards compatibility.
      */
     @discardableResult
     public func goBack() -> Bool {
-        guard webView.canGoBack else { return false }
-        webView.goBack()
+        interaction.goBack()
         return true
+    }
+
+    /**
+     Asks the Dreams interface to sign the user out.
+
+     Once the session is revoked, Dreams issues an exit request
+     (`DreamsDelegate.handleExitRequest()`) to close the experience.
+     */
+    public func signOut() {
+        interaction.signOut()
     }
 
 }

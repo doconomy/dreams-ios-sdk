@@ -24,4 +24,6 @@ enum Request: String {
     case accountRequestedSucceeded
     case accountRequestedFailed
     case setAdditionalHeaders
+    case backRequested
+    case signOutRequested
 }

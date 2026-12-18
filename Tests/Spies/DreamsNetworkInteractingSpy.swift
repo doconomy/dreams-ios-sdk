@@ -26,6 +26,8 @@ final class DreamsNetworkInteractingSpy: DreamsNetworkInteracting {
     var updateLocales: [Locale] = []
     var launchHeaders: [[String: String]?] = []
     var updateHeaders: [[String: String]?] = []
+    var goBackCount: Int = 0
+    var signOutCount: Int = 0
     
     func didLoad() {
         didLoadCount += 1
@@ -73,6 +75,14 @@ final class DreamsNetworkInteractingSpy: DreamsNetworkInteracting {
 
     func navigateTo(location: String) {
         navigateToLocations.append(location)
+    }
+
+    func goBack() {
+        goBackCount += 1
+    }
+
+    func signOut() {
+        signOutCount += 1
     }
 
     func use(navigation: ViewControllerPresenting) {
