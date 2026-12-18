@@ -2,6 +2,43 @@
 
 All notable changes to this library will be documented here.
 
+## 2.2.0 - 2026-12-18
+
+### Features
+
+* Added `DreamsViewController.signOut()`. Asks Dreams to sign the user out;
+  once the session is revoked, Dreams calls `DreamsDelegate.handleExitRequest()`
+  to close the experience.
+
+### Changed
+
+* `DreamsViewController.goBack()` now asks Dreams to navigate back instead of
+  using the web view's browser history. When there is no previous screen,
+  Dreams calls `DreamsDelegate.handleExitRequest()` instead. The method now
+  always returns `true`; the return value is kept for source compatibility.
+* Transfer consent responses no longer include `consentId` or `consentRef`.
+  The `consentId` passed to `handleDreamsTransferConsentRequested` is still
+  needed to fetch data from the backend, but should not be sent back.
+  * The success response now only contains `requestId`. Use
+    `TransferConsentSuccess(requestId:)`.
+  * The error response now contains `requestId` and a `reason`. Use
+    `TransferConsentError(requestId:reason:)`.
+
+### Deprecated
+
+* `TransferConsentSuccess(requestId:consentId:consentRef:)`. Still compiles,
+  but `consentId` and `consentRef` are ignored.
+* `TransferConsentError(requestId:consentId:)`. Still compiles, but
+  `consentId` is ignored and `reason` is sent as `"unknown"`.
+
+## 2.1.0 — 2026-12-16
+
+### Features
+
+* Added `DreamsViewController.canGoBack` and `DreamsViewController.goBack()`,
+  so apps can drive back navigation from their own UI and dismiss Dreams when
+  there is no previous screen.
+
 ## 2.0.0 — unreleased
 
 ### Breaking
